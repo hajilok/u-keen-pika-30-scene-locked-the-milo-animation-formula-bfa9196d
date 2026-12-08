@@ -3,25 +3,28 @@
 from pathlib import Path
 import sys
 
-FORMULA = """Milo the Orange Cat & the Rain Lantern - Formula
-PROMPT: [C]+[BEAT]+[LOOK] --no drift,extra limbs,flicker | [A]
-C (verbatim S1-S4): Milo, 1:2.5 3D orange tabby, notched L-ear, M-brow, white bib/paws, 3 tail rings, green eyes, red scarf, brass Rain Lantern.
-A (1 unbroken stem): Stable Audio rain -18dB (LP 6kHz) + 220Hz hum (-26 to -16dB); Udio D-min 72BPM celesta+cello -20dB; ElevenLabs alto VO (seed 4219, stab 0.72, 105WPM, -5dB duck), purr.
-LOOK: Painterly 3D, 1080p 24fps, 6000K indigo vs 2700K amber key, Kodak 2383 LUT.
-STEPS: 1)Flux.1 (seed 4219, 30 steps, CFG 3.5) 4-view sheet. 2)IP-Adapter 0.85 keyframes. 3)Kling 2.1 I2V (5s, CFG 0.5, motion 0.45) last->start. 4)Resolve 1 LUT, 6f fades, -14LUFS.
-S1 Street: [C] wet cobbles, 24mm push-in | [A] rain, hum -26dB, VO.
-S2 Find: [C] dim lantern, 50mm track | [A] rain, hum -22dB.
-S3 Spark: [C] 2700K ember, 85mm f/2 CU | [A] rain, hum -18dB, purr.
-S4 Glow: [C] lit alley, 35mm crane wide | [A] rain, hum -16dB, cello+VO."""
+FORMULA = """Milo the Orange Cat & the Rain Lantern
+PROMPT: [M]+[BEAT]+[LOOK]; NEG: drift,morph,flicker|[SND]
+M (verbatim S1-4): Milo, 2.5-head 3D orange tabby, notched L-ear, M-brow, white bib/paws, 3 tail rings, green eyes, red scarf. L (S2-4): hex brass-glass lantern.
+SND (1 stem): Stable Audio rain -18dB LP6k+220Hz hum -26..-16dB+purr; Udio D-min 72BPM celesta+cello -20dB; ElevenLabs alto VO (1 ID, seed 4219, stab .72, 105WPM -5dB duck).
+LOOK: Painterly 3D, 1080p 24fps, 6000K indigo #16263B vs 2700K amber #FF9E3D, Kodak 2383 LUT.
+FLOW (seed 4219): 1)Flux.1 Dev (30 steps, CFG 3.5) 4-view M+L. 2)Flux Kontext Pro (16:9) sheet->stills. 3)Kling 2.1 Pro I2V (5s, CFG .5) end->start. 4)Resolve SND+1 LUT, .25s fade, -14LUFS.
+S1: [M] rainy street, 24mm push-in, indigo rim; rain+hum -26dB, celesta+hushed VO.
+S2: [M] dim [L], 50mm track; rain+hum -22dB, celesta.
+S3: [M] sparks 2700K [L], 85mm f/2 CU; rain+hum -18dB, purr+cello.
+S4: [M] lifts [L], 35mm crane wide, amber glow; rain+hum -16dB, cello+warm VO."""
 
 
 def validate_formula(text: str) -> str:
-    """Validate pure UTF-8 text and strict 1..1000 character gate."""
+    """Validate pure UTF-8 ASCII text and strict 1..1000 character gate."""
     cleaned = text.strip()
     if not cleaned:
         raise ValueError("Formula must not be empty or whitespace-only.")
     if len(cleaned) > 1000:
         raise ValueError(f"Formula exceeds 1000-char gate: {len(cleaned)} chars.")
+    encoded = cleaned.encode("utf-8")
+    if len(encoded) > 1000:
+        raise ValueError(f"Formula exceeds 1000 UTF-8 bytes: {len(encoded)} bytes.")
     return cleaned
 
 
