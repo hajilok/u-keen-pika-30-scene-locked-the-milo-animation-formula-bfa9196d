@@ -4,15 +4,15 @@ from pathlib import Path
 import sys
 
 FORMULA = """Milo the Orange Cat & the Rain Lantern
-PROMPT: [M]+[BEAT]+[LOOK]; NEG: drift,morph,flicker|[SND]
-M (verbatim S1-4): Milo, 2.5-head 3D orange tabby, notched L-ear, M-brow, white bib/paws, 3 tail rings, green eyes, red scarf. L (S2-4): hex brass-glass lantern.
-SND (1 stem): Stable Audio rain -18dB LP6k+220Hz hum -26..-16dB+purr; Udio D-min 72BPM celesta+cello -20dB; ElevenLabs alto VO (1 ID, seed 4219, stab .72, 105WPM -5dB duck).
-LOOK: Painterly 3D, 1080p 24fps, 6000K indigo #16263B vs 2700K amber #FF9E3D, Kodak 2383 LUT.
-FLOW (seed 4219): 1)Flux.1 Dev (30 steps, CFG 3.5) 4-view M+L. 2)Flux Kontext Pro (16:9) sheet->stills. 3)Kling 2.1 Pro I2V (5s, CFG .5) end->start. 4)Resolve SND+1 LUT, .25s fade, -14LUFS.
-S1: [M] rainy street, 24mm push-in, indigo rim; rain+hum -26dB, celesta+hushed VO.
-S2: [M] dim [L], 50mm track; rain+hum -22dB, celesta.
-S3: [M] sparks 2700K [L], 85mm f/2 CU; rain+hum -18dB, purr+cello.
-S4: [M] lifts [L], 35mm crane wide, amber glow; rain+hum -16dB, cello+warm VO."""
+STILL: MILO+[BEAT]+LOOK --oref sheet --ow 250 --sref look --sw 80; I2V: start+end+[MOVE],rain. Neg: fur/size drift,flicker.
+MILO (verbatim S1-4): 2.5-head 3D orange tabby, notched left ear, M-stripe, white bib/paws, 3 tail rings, green eyes, red scarf; S2-4 hex brass lantern.
+LOOK: Painterly 3D, 1080p 24fps, 6000K #16263B/2700K #FF9E3D, Kodak 2383 LUT.
+SND (4 stems, mute I2V): Stable Audio 2.5 rain -18dB LP6k+220Hz hum -28..-16dB+purr; Udio D-min 72BPM celesta/cello -20dB; ElevenLabs alto VO (1 ID,stab .72,stitched,-6dB duck).
+FLOW: 1)MJ v7 (seed 4219) 4-view sheet+look. 2)16:9 start+end. 3)Kling 2.1 (image+image_tail,5s,cfg .5). 4)Resolve 1 LUT,.3s fade,-14LUFS.
+S1: MILO walks street, 24mm push, indigo; rain+hum -28, celesta, soft VO.
+S2: MILO finds lantern, 50mm track, glint; rain+hum -24, celesta, VO off.
+S3: MILO paws latch, 2700K, 85mm f/2 CU; rain+hum -18, cello, purr.
+S4: MILO lifts lantern, 35mm crane, amber; rain+hum -16, cello, warm VO."""
 
 
 def validate_formula(text: str) -> str:
